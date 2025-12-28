@@ -1,1 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thredora - My Preferences</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: 'Libre Baskerville', serif;
+            background-color: #f8f6f3;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .logo {
+            height: 5rem;
+            margin-bottom: 2rem;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Status Messages */
+        .status {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            display: none;
+        }
+
+        .status.show { display: block; }
+
+        .status.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status.loading {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        /* Form Card */
+        .form-card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e8e4dc;
+            overflow: hidden;
+        }
+
+        .form-header {
+            padding: 2rem;
+            border-bottom: 1px solid #e8e4dc;
+            background: linear-gradient(135deg, #fafaf9 0%, #f5f3f0 100%);
+        }
+
+        .form-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .form-body {
+            padding: 2rem;
+        }
+
+        /* Photo Upload Section */
+        .photo-section {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e8e4dc;
+        }
+
+        .photo-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1rem;
+        }
+
+        .photo-display {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #e8e4dc;
+            background-color: #f5f3f0;
+        }
+
+        .photo-placeholder {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px dashed #d4cfc4;
+            background-color: #fafaf9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #999;
+        }
+
+        .photo-upload-btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background-color: #6A4EB6;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(106, 78, 182, 0.3);
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-upload-btn:hover {
+            background-color: #5a3fa0;
+            transform: scale(1.1);
+        }
+
+        .photo-hint {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .photo-input {
+            display: none;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 1px solid #d4cfc4;
+            border-radius: 0.5rem;
+            font-family: 'Libre Baskerville', serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background-color: white;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #6A4EB6;
+            box-shadow: 0 0 0 3px rgba(106, 78, 182, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        /* Body Type Cards */
+        .body-type-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        .body-type-option {
+            position: relative;
+            padding: 1rem;
+            border: 2px solid #e8e4dc;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: #fafaf9;
+        }
+
+        .body-type-option:hover {
+            border-color: #6A4EB6;
+            background-color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(106, 78, 182, 0.15);
+        }
+
+        .body-type-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .body-type-option input[type="radio"]:checked + .body-type-content {
+            border-color: #6A4EB6;
+        }
+
+        .body-type-option.selected {
+            border-color: #6A4EB6;
+            background-color: #f5f0ff;
+            box-shadow: 0 4px 12px rgba(106, 78, 182, 0.2);
+        }
+
+        .body-type-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .body-type-letter {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #6A4EB6;
+            background-color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #6A4EB6;
+            flex-shrink: 0;
+        }
+
+        .body-type-info {
+            flex: 1;
+        }
+
+        .body-type-name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+
+        .body-type-description {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        /* Radio Groups */
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .radio-option:hover {
+            background-color: #fafaf9;
+        }
+
+        .radio-option input {
+            cursor: pointer;
+        }
+
+        /* Slider */
+        .slider-container {
+            padding: 0.5rem 0;
+        }
+
+        .slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: linear-gradient(to right, #e8e4dc 0%, #6A4EB6 100%);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #6A4EB6;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(106, 78, 182, 0.3);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #6A4EB6;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(106, 78, 182, 0.3);
+            border: none;
+        }
+
+        .slider-value {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-weight: 600;
+            color: #6A4EB6;
+        }
+
+        /* Form Footer */
+        .form-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid #e8e4dc;
+            background-color: #fafaf9;
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border-radius: 9999px;
+            font-size: 1rem;
+            font-family: 'Libre Baskerville', serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: #333;
+            border: 1px solid #d4cfc4;
+        }
+
+        .btn-secondary:hover {
+            background-color: #f0f0f0;
+        }
+
+        .btn-primary {
+            background-color: #6A4EB6;
+            color: white;
+            box-shadow: 0 4px 12px rgba(106, 78, 182, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background-color: #5a3fa0;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            background-color: #c4b8de;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .logo { height: 6rem; }
+            .title { font-size: 3rem; }
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            .body-type-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .logo { height: 7rem; }
+            .title { font-size: 3.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <img src="https://customer-assets.emergentagent.com/job_dress-effortless/artifacts/p6w98td7_Header%20%281%29.png" alt="Thredora" class="logo">
+            <h1 class="title">My Preferences</h1>
+            <p class="subtitle">Customize your profile and style preferences</p>
+        </div>
+
+        <!-- Status -->
+        <div id="status" class="status"></div>
+
+        <!-- Form Card -->
+        <div class="form-card">
+            <div class="form-header">
+                <h2>Profile Settings</h2>
+                <p>Update your personal information and style preferences</p>
+            </div>
+
+            <form id="preferencesForm">
+                <div class="form-body">
+                    <!-- Photo Upload Section -->
+                    <div class="photo-section">
+                        <div class="photo-container">
+                            <img id="photoDisplay" class="photo-display" style="display: none;" alt="Profile Photo">
+                            <div id="photoPlaceholder" class="photo-placeholder">👤</div>
+                            <label for="photoInput" class="photo-upload-btn">📷</label>
+                            <input type="file" id="photoInput" class="photo-input" accept="image/*">
+                        </div>
+                        <p class="photo-hint">Click the camera icon to upload a photo</p>
+                    </div>
+
+                    <!-- Basic Information -->
+                    <div class="form-group">
+                        <label class="form-label" for="name">Name *</label>
+                        <input type="text" id="name" class="form-input" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="city">City</label>
+                            <input type="text" id="city" class="form-input" placeholder="Your city">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="wardrobeType">Wardrobe Type *</label>
+                            <select id="wardrobeType" class="form-select" required>
+                                <option value="">Select...</option>
+                                <option value="men">Men</option>
+                                <option value="women">Women</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Body Measurements -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="height">Height</label>
+                            <input type="text" id="height" class="form-input" placeholder="e.g., 5'10&quot; or 178cm">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" class="form-input" placeholder="e.g., 70" step="0.1" min="0" max="500">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Monk Scale Rating (Skin Tone)</label>
+                        <div class="slider-container">
+                            <input type="range" id="monkScale" class="slider" min="1" max="10" value="5">
+                            <div class="slider-value" id="monkScaleValue">5</div>
+                        </div>
+                    </div>
+
+                    <!-- Body Type Selection -->
+                    <div class="form-group">
+                        <label class="form-label">Body Type</label>
+                        <div class="body-type-grid" id="bodyTypeGrid">
+                            <!-- Will be populated dynamically based on wardrobe type -->
+                        </div>
+                    </div>
+
+                    <!-- Fashion Preferences -->
+                    <div class="form-group">
+                        <label class="form-label" for="fashionStyle">Fashion Style *</label>
+                        <textarea id="fashionStyle" class="form-textarea" placeholder="Describe your fashion style..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="fashionPersonality">Fashion Personality</label>
+                        <textarea id="fashionPersonality" class="form-textarea" placeholder="Describe your fashion personality..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="colourPreferences">Colour Preferences</label>
+                        <textarea id="colourPreferences" class="form-textarea" placeholder="What colours do you prefer?"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-footer">
+                    <button type="button" class="btn btn-secondary" onclick="window.history.back()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Preferences</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const CONFIG = {
+            supabaseUrl: 'https://jexfxdnwnzjqedrekxwm.supabase.co',
+            supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpleGZ4ZG53bnpqcWVkcmVreHdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg5NTU5MjQsImV4cCI6MjA3NDUzMTkyNH0.i40E_9VYlE5s7W9V1KEEa2_qHifFEj2U_j3XRHBAazI',
+            n8nWebhookUrl: 'https://n8n.thredora.com/webhook/7aa0a02b-81a2-4ebe-8d7c-983ff2d7f8ac'
+        };
+
+        // Body Type Definitions
+        const BODY_TYPES = {
+            women: [
+                { value: 'A', name: 'Triangle', description: 'Hips wider than shoulders' },
+                { value: 'B', name: 'Oval', description: 'Weight around midsection' },
+                { value: 'C', name: 'Inverted Triangle', description: 'Shoulders wider than hips' },
+                { value: 'D', name: 'Rectangle', description: 'Straight up and down' },
+                { value: 'E', name: 'Hourglass', description: 'Balanced bust & hips, defined waist' }
+            ],
+            men: [
+                { value: 'A', name: 'Inverted Triangle', description: 'Broad shoulders, narrow waist' },
+                { value: 'B', name: 'Oval', description: 'Weight around midsection' },
+                { value: 'C', name: 'Rectangle', description: 'Straight, balanced proportions' },
+                { value: 'D', name: 'Triangle', description: 'Wider hips, narrower shoulders' },
+                { value: 'E', name: 'Trapezoid', description: 'Athletic, V-shaped torso' }
+            ]
+        };
+
+        // State
+        const state = {
+            userId: null,
+            userData: null,
+            photoFile: null,
+            photoChanged: false,
+            selectedBodyType: null
+        };
+
+        // DOM Elements
+        const elements = {
+            form: document.getElementById('preferencesForm'),
+            status: document.getElementById('status'),
+            photoInput: document.getElementById('photoInput'),
+            photoDisplay: document.getElementById('photoDisplay'),
+            photoPlaceholder: document.getElementById('photoPlaceholder'),
+            monkScale: document.getElementById('monkScale'),
+            monkScaleValue: document.getElementById('monkScaleValue'),
+            name: document.getElementById('name'),
+            city: document.getElementById('city'),
+            wardrobeType: document.getElementById('wardrobeType'),
+            height: document.getElementById('height'),
+            weight: document.getElementById('weight'),
+            bodyTypeGrid: document.getElementById('bodyTypeGrid'),
+            fashionStyle: document.getElementById('fashionStyle'),
+            fashionPersonality: document.getElementById('fashionPersonality'),
+            colourPreferences: document.getElementById('colourPreferences')
+        };
+
+        // Utility Functions
+        function showStatus(message, type) {
+            elements.status.textContent = message;
+            elements.status.className = `status ${type} show`;
+        }
+
+        function hideStatus() {
+            elements.status.className = 'status';
+        }
+
+        function getUserId() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('id') || params.get('uuid') || params.get('user_id');
+        }
+
+        // Photo Handling
+        elements.photoInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                state.photoFile = file;
+                state.photoChanged = true;
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    elements.photoDisplay.src = e.target.result;
+                    elements.photoDisplay.style.display = 'block';
+                    elements.photoPlaceholder.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Monk Scale Slider
+        elements.monkScale.addEventListener('input', (e) => {
+            elements.monkScaleValue.textContent = e.target.value;
+        });
+
+        // Body Type Rendering
+        function renderBodyTypes(wardrobeType) {
+            if (!wardrobeType) {
+                elements.bodyTypeGrid.innerHTML = '<p style="color: #666; font-size: 0.9rem;">Please select a wardrobe type first</p>';
+                return;
+            }
+
+            const types = BODY_TYPES[wardrobeType] || [];
+            elements.bodyTypeGrid.innerHTML = '';
+
+            types.forEach(type => {
+                const div = document.createElement('div');
+                div.className = 'body-type-option';
+                if (state.selectedBodyType === type.value) {
+                    div.classList.add('selected');
+                }
+                
+                div.innerHTML = `
+                    <input type="radio" name="bodyType" value="${type.value}" id="bodyType${type.value}" ${state.selectedBodyType === type.value ? 'checked' : ''}>
+                    <div class="body-type-content">
+                        <div class="body-type-letter">${type.value}</div>
+                        <div class="body-type-info">
+                            <div class="body-type-name">${type.name}</div>
+                            <div class="body-type-description">${type.description}</div>
+                        </div>
+                    </div>
+                `;
+
+                div.addEventListener('click', () => {
+                    document.querySelectorAll('.body-type-option').forEach(el => el.classList.remove('selected'));
+                    div.classList.add('selected');
+                    div.querySelector('input').checked = true;
+                    state.selectedBodyType = type.value;
+                });
+
+                elements.bodyTypeGrid.appendChild(div);
+            });
+        }
+
+        // Wardrobe Type Change Handler
+        elements.wardrobeType.addEventListener('change', (e) => {
+            renderBodyTypes(e.target.value);
+        });
+
+        // Fetch User Data
+        async function fetchUserData() {
+            const response = await fetch(
+                `${CONFIG.supabaseUrl}/rest/v1/onboarding?id=eq.${state.userId}&select=*`,
+                {
+                    headers: {
+                        'apikey': CONFIG.supabaseKey,
+                        'Authorization': `Bearer ${CONFIG.supabaseKey}`
+                    }
+                }
+            );
+
+            if (!response.ok) throw new Error('Failed to fetch user data');
+            
+            const users = await response.json();
+            if (users.length === 0) throw new Error('User not found');
+            
+            return users[0];
+        }
+
+        // Populate Form
+        function populateForm(data) {
+            state.userData = data;
+
+            // Basic Info
+            elements.name.value = data.name || '';
+            elements.city.value = data.city || '';
+            elements.wardrobeType.value = data.wardrobe_type || '';
+
+            // Body Measurements
+            elements.height.value = data.height || '';
+            elements.weight.value = data.weight || '';
+            
+            if (data.monk_scale_rating) {
+                elements.monkScale.value = data.monk_scale_rating;
+                elements.monkScaleValue.textContent = data.monk_scale_rating;
+            }
+
+            // Body Type
+            state.selectedBodyType = data.body_type;
+            if (data.wardrobe_type) {
+                renderBodyTypes(data.wardrobe_type);
+            }
+
+            // Fashion Preferences
+            elements.fashionStyle.value = data.fashion_style || '';
+            elements.fashionPersonality.value = data.fashion_personality || '';
+            elements.colourPreferences.value = data.colour_preferences || '';
+
+            // Photo
+            if (data.photo_url) {
+                elements.photoDisplay.src = data.photo_url;
+                elements.photoDisplay.style.display = 'block';
+                elements.photoPlaceholder.style.display = 'none';
+            }
+        }
+
+        // Upload Photo to Supabase Storage
+        async function uploadPhoto() {
+            if (!state.photoFile) return state.userData?.photo_url || null;
+
+            const fileExt = state.photoFile.name.split('.').pop();
+            const fileName = `${state.userId}_${Date.now()}.${fileExt}`;
+            
+            const response = await fetch(
+                `${CONFIG.supabaseUrl}/storage/v1/object/profile-photos/${fileName}`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'apikey': CONFIG.supabaseKey,
+                        'Authorization': `Bearer ${CONFIG.supabaseKey}`,
+                        'Content-Type': state.photoFile.type,
+                        'x-upsert': 'true'
+                    },
+                    body: state.photoFile
+                }
+            );
+
+            if (!response.ok) {
+                const errorText = await response.text();
+                console.error('Supabase storage error:', errorText);
+                throw new Error(`Photo upload failed: ${response.status}`);
+            }
+
+            return `${CONFIG.supabaseUrl}/storage/v1/object/public/profile-photos/${fileName}`;
+        }
+
+        // Trigger n8n Webhook for Photo Update
+        async function triggerPhotoUpdateWebhook(updateData, imageBase64 = null) {
+            try {
+                const payload = {
+                    uuid: state.userId,
+                    ...updateData
+                };
+                
+                // Include base64 image if available
+                if (imageBase64) {
+                    payload.image_base64 = imageBase64;
+                    payload.image_type = state.photoFile?.type || 'image/jpeg';
+                }
+                
+                console.log('Sending to n8n webhook:', CONFIG.n8nWebhookUrl);
+                console.log('Payload keys:', Object.keys(payload));
+                
+                const response = await fetch(CONFIG.n8nWebhookUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                console.log('n8n response status:', response.status);
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.warn('n8n webhook failed:', response.status, errorText);
+                } else {
+                    console.log('n8n webhook successful');
+                }
+            } catch (error) {
+                console.warn('n8n webhook error:', error);
+                // Don't throw - we don't want to fail the entire save if webhook fails
+            }
+        }
+        
+        // Convert file to base64
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    // Remove the data:image/xxx;base64, prefix
+                    const base64 = reader.result.split(',')[1];
+                    resolve(base64);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Save Preferences
+        async function savePreferences(e) {
+            e.preventDefault();
+
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            showStatus('Saving preferences...', 'loading');
+
+            try {
+                // Get base64 of image if changed (for n8n)
+                let imageBase64 = null;
+                if (state.photoChanged && state.photoFile) {
+                    imageBase64 = await fileToBase64(state.photoFile);
+                }
+                
+                // Try to upload photo to Supabase storage if changed
+                let photoUrl = state.userData?.photo_url || null;
+                let photoUploadFailed = false;
+                
+                if (state.photoChanged) {
+                    try {
+                        photoUrl = await uploadPhoto();
+                        console.log('Photo uploaded to Supabase:', photoUrl);
+                    } catch (uploadError) {
+                        console.error('Photo upload to Supabase failed:', uploadError);
+                        photoUploadFailed = true;
+                        // Continue anyway - we'll still send to n8n with base64
+                    }
+                }
+
+                // Get selected body type
+                const bodyTypeRadio = document.querySelector('input[name="bodyType"]:checked');
+                
+                const updateData = {
+                    name: elements.name.value.trim(),
+                    city: elements.city.value.trim() || null,
+                    wardrobe_type: elements.wardrobeType.value || null,
+                    height: elements.height.value.trim() || null,
+                    weight: elements.weight.value ? parseFloat(elements.weight.value) : null,
+                    body_type: bodyTypeRadio ? bodyTypeRadio.value : null,
+                    monk_scale_rating: parseInt(elements.monkScale.value),
+                    fashion_style: elements.fashionStyle.value.trim(),
+                    fashion_personality: elements.fashionPersonality.value.trim() || null,
+                    colour_preferences: elements.colourPreferences.value.trim() || null,
+                    photo_url: photoUrl
+                };
+
+                // Update in Supabase database
+                const response = await fetch(
+                    `${CONFIG.supabaseUrl}/rest/v1/onboarding?id=eq.${state.userId}`,
+                    {
+                        method: 'PATCH',
+                        headers: {
+                            'apikey': CONFIG.supabaseKey,
+                            'Authorization': `Bearer ${CONFIG.supabaseKey}`,
+                            'Content-Type': 'application/json',
+                            'Prefer': 'return=minimal'
+                        },
+                        body: JSON.stringify(updateData)
+                    }
+                );
+
+                if (!response.ok) throw new Error('Failed to save preferences');
+
+                // ALWAYS trigger n8n webhook if photo was changed (send base64 image)
+                if (state.photoChanged) {
+                    console.log('Triggering n8n webhook with image data...');
+                    await triggerPhotoUpdateWebhook(updateData, imageBase64);
+                }
+
+                // Show appropriate message
+                if (photoUploadFailed) {
+                    showStatus('Preferences saved! (Photo sent to processing)', 'success');
+                } else {
+                    showStatus('Preferences saved successfully!', 'success');
+                }
+                
+                state.photoChanged = false;
+                
+                // Update local state with new data (stay on same page)
+                state.userData = { ...state.userData, ...updateData };
+
+                // Hide success message after 3 seconds
+                setTimeout(() => {
+                    hideStatus();
+                }, 3000);
+
+            } catch (error) {
+                showStatus(`Error: ${error.message}`, 'error');
+            } finally {
+                submitBtn.disabled = false;
+            }
+        }
+
+        // Event Listeners
+        elements.form.addEventListener('submit', savePreferences);
+
+        // Initialize
+        (async function init() {
+            try {
+                state.userId = getUserId();
+                if (!state.userId) {
+                    throw new Error('User ID not found in URL');
+                }
+
+                showStatus('Loading your preferences...', 'loading');
+                const userData = await fetchUserData();
+                populateForm(userData);
+                hideStatus();
+
+            } catch (error) {
+                showStatus(`Error: ${error.message}`, 'error');
+            }
+        })();
+    </script>
+</body>
+</html>
